@@ -13,7 +13,7 @@
 
 ## 内核
 
-全部压缩/解压引擎以**独立子进程 CLI** 方式调用（46 个二进制），第三方组件清单与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+全部压缩/解压引擎以**独立子进程 CLI 或内嵌库** 方式调用（原生二进制共 62 个：jniLibs 53 + assets/blobs 9），第三方组件清单与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 - 7-Zip ZS 26.05（内核 Zstd 1.5.7）——Android 第一梯队
 - unrar 7.1.6（仅解压，unRAR 许可约束）
@@ -25,7 +25,7 @@
 
 ## 许可
 
-本程序以 [Apache License 2.0](LICENSE) 开源。Copyright (c) 2026 PigPress Contributors
+本程序以 [Apache License 2.0](LICENSE) 开源。Copyright (c) 2027 PigPress Contributors
 
 第三方组件各自保留其原始许可（详见 THIRD_PARTY_NOTICES.md）。
 

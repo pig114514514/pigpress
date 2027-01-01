@@ -1,4 +1,6 @@
-# THIRD_PARTY_NOTICES.md（草稿 v0.1 · 2026-12-31）
+# THIRD_PARTY_NOTICES.md（v0.2 · 2027-01-01）
+
+> 口径：随包原生二进制共 62 个（jniLibs 53 + assets/blobs 9），与 README 对齐。
 
 > PigPress 开源发布前置产物。每条：组件+版本+许可+来源+随包方式。
 > 标 `[TODO核]` 的为许可待最终确认项，发布前必须清零。
