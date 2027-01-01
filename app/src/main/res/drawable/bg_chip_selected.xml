@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.47.2: 格式矩阵芯片（选中态） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/text_accent" />
+    <corners android:radius="18dp" />
+</shape>

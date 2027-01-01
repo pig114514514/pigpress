@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.47.2: 格式矩阵芯片（未选中态） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/bg_item" />
+    <stroke android:width="1dp" android:color="@color/divider" />
+    <corners android:radius="18dp" />
+</shape>

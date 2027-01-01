@@ -1,0 +1,13 @@
+{
+  "packFormat": 1,
+  "interfaceVersion": 1,
+  "id": "lziprecover",
+  "name": "LZ 损坏修复 (内置)",
+  "version": "1.26",
+  "type": "cli",
+  "extension": ".lz",
+  "entry": "libpig_lziprecover.so",
+  "uiHidden": true,
+  "description": "lziprecover 1.26 静态编译：单字节损坏修复、按成员切分抢救、FEC 修复。长按 .lz 文件使用。",
+  "author": "PigPress (lziprecover: GPL v2+)"
+}

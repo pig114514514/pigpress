@@ -1,0 +1,16 @@
+{
+  "packFormat": 1,
+  "interfaceVersion": 1,
+  "id": "cjxl",
+  "name": "JPEG XL 图片 (内置)",
+  "version": "0.13.0",
+  "type": "cli",
+  "extension": ".jxl",
+  "entry": "libpig_cjxl.so",
+  "entryExtract": "libpig_djxl.so",
+  "argsCompress": "{in} {out} -q {q} -e {e}",
+  "argsExtract": "{in} {out}",
+  "uiHidden": true,
+  "description": "JPEG XL v0.13.0 静态编译（16K 页对齐），压缩由 cjxl、解压由 djxl 完成。照片级压缩率，支持 PNG 直进直出。",
+  "author": "PigPress (libjxl: BSD-3)"
+}

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <!-- dev268: QUERY_ALL_PACKAGES——ColorOS 把 Android/data 的 FUSE 枚举拦截和应用列表权限
+         挂钩（实测 MT 管理器授予"读取应用列表"后 File.listFiles 可直接列 Android/data），
+         SAF 通道在 ColorOS 被堵死，这是实测唯一通路。用途：Android/data 浏览 + 包名目录 App 图标 -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- v1.47.46: CPU 悬浮监测窗 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- PigLink 面对面传输（dev225） -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+    <!-- dev233: PigLink Wi-Fi 局域网/热点通道（TCP 直传 + UDP 广播发现） -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <application
+        android:name=".PigApp"
+        android:allowBackup="false"
+        android:largeHeap="true"
+        android:extractNativeLibs="true"
+        android:label="${appLabel}"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true"
+        android:requestRawExternalStorageAccess="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PigPress">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- v1.47.32: 接收 PigChat 的"用 PigPress 极限压缩"跳转 -->
+            <intent-filter>
+                <action android:name="com.pigpress.core.action.COMPRESS_PATH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <!-- PigLink 面对面传输（dev225） -->
+        <activity android:name=".piglink.PigLinkHistoryActivity" android:exported="false" />
+        <activity android:name=".piglink.PigLinkTransferActivity" android:exported="false" />
+
+        <!-- dev261: APK 只读详情（APK 编辑器阶段一） -->
+        <activity android:name=".apk.ApkDetailActivity" android:exported="false" />
+
+        <!-- v1.47.46: CPU 实时悬浮监测 -->
+        <service android:name=".monitor.CpuMonitorService" android:exported="false"
+            android:foregroundServiceType="dataSync"/>
+
+        <activity
+            android:name=".GuideActivity"
+            android:exported="false" />
+
+        <!-- v1.46.0 新手教学（首启自动弹） -->
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PigPress" />
+
+        <!-- v1.39.0 内置四内核：编辑器/图片/音频/视频 -->
+        <activity android:name=".viewer.DbViewerActivity" android:exported="false"
+                android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <activity android:name=".viewer.PgClientActivity" android:exported="false"
+                android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <activity android:name=".viewer.HexViewerActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".viewer.HexLabActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".viewer.ApkInfoActivity" android:exported="false"
+            android:configChanges="orientation|screenSize" />
+        <activity android:name=".viewer.TextEditorActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".viewer.ImageViewerActivity" android:exported="false"
+            android:configChanges="orientation|screenSize" />
+        <!-- v1.39.3 configChanges：旋转不重建，避免 .wv 重新解码 / 编辑丢失 -->
+        <activity android:name=".viewer.AudioPlayerActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".viewer.VideoPlayerActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:screenOrientation="sensorLandscape" />
+
+        <service
+            android:name=".CompressTaskService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+</manifest>

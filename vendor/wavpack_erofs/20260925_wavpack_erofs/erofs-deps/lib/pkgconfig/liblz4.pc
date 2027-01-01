@@ -1,0 +1,7 @@
+prefix=/home/z/my-project/pigpress/vendor/wavpack_erofs/20260925_wavpack_erofs/erofs-deps
+libdir=${prefix}/lib
+includedir=${prefix}/include
+Name: liblz4
+Version: 1.10.0
+Libs: -L${libdir} -llz4
+Cflags: -I${includedir}

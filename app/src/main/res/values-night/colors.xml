@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色主题 (夜间/系统深色模式) -->
+<resources>
+    <!-- 背景 -->
+    <color name="bg_main">#0D1117</color>
+    <color name="bg_secondary">#161B22</color>
+    <color name="bg_item">#1A1A2E</color>
+    <color name="bg_status_bar">#161B22</color>
+
+    <!-- 文字 -->
+    <color name="text_primary">#E0E0E0</color>
+    <color name="text_secondary">#8B949E</color>
+    <color name="text_tertiary">#6E7681</color>
+    <color name="text_on_button">#FFFFFF</color>
+    <color name="text_accent">#58A6FF</color>
+
+    <!-- 分割线 -->
+    <color name="divider">#30363D</color>
+
+    <!-- 品牌/强调色 -->
+    <color name="accent_red">#E94560</color>
+    <color name="accent_purple">#533483</color>
+
+    <!-- 按钮颜色 -->
+    <color name="btn_compress">#238636</color>
+    <color name="btn_extract">#1F6FEB</color>
+    <color name="btn_delete">#DA3633</color>
+    <color name="btn_more">#533483</color>
+    <color name="btn_cancel">#30363D</color>
+    <color name="btn_transfer">#1A5276</color>
+    <color name="btn_view_mode">#238636</color>
+
+    <!-- 特殊 -->
+    <color name="gold">#FFD700</color>
+    <color name="btn_up_bg">#0D1117</color>
+    <color name="selection_highlight">#40E94560</color>
+
+    <!-- 兼容旧名称 -->
+    <color name="bg_dark">#1A1A2E</color>
+    <color name="bg_darker">#16213E</color>
+</resources>

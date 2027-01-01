@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Roboto","Noto Sans CJK SC",sans-serif}
+body{width:720px;height:1600px;background:#FFFFFF;display:flex;flex-direction:column;overflow:hidden;position:relative}
+/* 顶部栏：灰底方按钮+蓝色单字，路径 monospace 蓝 */
+.bar{height:52px;background:#F5F5F5;display:flex;align-items:center;gap:4px;padding:0 8px;flex-shrink:0}
+.sq{width:36px;height:36px;background:#F5F5F5;color:#1976D2;font-size:18px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.path{flex:1;text-align:center;color:#1976D2;font-family:Menlo,monospace;font-size:14px;white-space:nowrap;overflow:hidden;direction:rtl;text-align:left}
+/* 双面板：白底+1px 灰分割，各自路径条 */
+.dual{flex:1;display:flex;background:#FFFFFF}
+.panel{flex:1;display:flex;flex-direction:column;min-width:0;background:#FFFFFF}
+.ppath{background:#F5F5F5;color:#9E9E9E;font-family:Menlo,monospace;font-size:11px;padding:6px 8px;white-space:nowrap;overflow:hidden;direction:rtl;text-align:left}
+.rows{flex:1}
+.row{display:flex;align-items:center;padding:8px;gap:10px;background:#FFFFFF;height:56px}
+.row.sel{background:rgba(233,69,96,.15)}
+.ic{width:32px;height:32px;flex-shrink:0;position:relative}
+.ic .doc{position:absolute;left:5px;top:2px;width:18px;height:24px;border-radius:2px;background:var(--c)}
+.ic .fold{position:absolute;left:5px;top:2px;width:24px;height:16px;background:var(--c);clip-path:polygon(0 0,45% 0,55% 15%,100% 15%,100% 100%,0 100%)}
+.ic .fold2{position:absolute;left:5px;top:6px;width:24px;height:20px;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.meta{flex:1;min-width:0}
+.nm{font-size:14px;color:#1A1A1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{display:flex;font-size:11px;margin-top:2px}
+.sz{color:#616161}
+.dt{color:#9E9E9E;margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb{width:20px;height:20px;border:2px solid #BDBDBD;border-radius:3px;flex-shrink:0}
+.row.sel .cb{background:#E94560;border-color:#E94560;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.divider{width:1px;background:#E0E0E0}
+/* 底栏：36dp 彩色按钮 weight1 + 传输行 */
+.tools{flex-shrink:0;background:#FFFFFF;padding:6px 4px 10px}
+.trow{display:flex;gap:3px;padding:0 4px}
+.tb{flex:1;height:36px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;border-radius:3px}
+.tb1{background:#2E7D32}.tb2{background:#1565C0}.tb3{background:#C62828}.tb4{background:#7B1FA2}.tb5{background:#0277BD;flex:1.3}
+</style></head><body>
+<div class="bar"><div class="sq">☰</div><div class="sq">↑</div><div class="path">/storage/emulated/0/Download</div><div class="sq">⊞</div><div class="sq">⋮</div></div>
+<div class="dual">
+ <div class="panel">
+  <div class="ppath">/storage/emulated/0/Download</div>
+  <div class="rows">
+   <div class="row sel"><div class="ic"><div class="doc" style="--c:#FF9800"></div><div style="position:absolute;left:8px;top:3px;width:9px;height:3px;background:#FFF3E0"></div></div><div class="meta"><div class="nm">PigPress-1.0.0-v225.apk</div><div class="sub"><span class="sz">29.6 MB</span><span class="dt">26-11-14 21:47</span></div></div><div class="cb">✓</div></div>
+   <div class="row sel"><div class="ic"><div class="doc" style="--c:#F57C00"></div></div><div class="meta"><div class="nm">backup_1114.tar.zst</div><div class="sub"><span class="sz">1.2 GB</span><span class="dt">26-11-14 19:02</span></div></div><div class="cb">✓</div></div>
+   <div class="row sel"><div class="ic"><div class="doc" style="--c:#9E9E9E"></div></div><div class="meta"><div class="nm">CloudMusic.rar</div><div class="sub"><span class="sz">84 MB</span><span class="dt">26-11-14 12:30</span></div></div><div class="cb">✓</div></div>
+   <div class="row"><div class="ic"><div class="fold" style="--c:#F9A825"></div><div class="fold2" style="--c:#FBC02D"></div></div><div class="meta"><div class="nm">PigChat导出</div><div class="sub"><span class="sz">—</span><span class="dt">26-11-13 22:11</span></div></div><div class="cb"></div></div>
+   <div class="row"><div class="ic"><div class="doc" style="--c:#F0699A"></div></div><div class="meta"><div class="nm">IMG_0035.AVIF</div><div class="sub"><span class="sz">0.9 MB</span><span class="dt">26-11-14 20:11</span></div></div><div class="cb"></div></div>
+   <div class="row"><div class="ic"><div class="doc" style="--c:#9E9E9E"></div></div><div class="meta"><div class="nm">sys-part.erofs</div><div class="sub"><span class="sz">1.1 GB</span><span class="dt">26-11-07 23:40</span></div></div><div class="cb"></div></div>
+   <div class="row"><div class="ic"><div class="doc" style="--c:#9E9E9E"></div></div><div class="meta"><div class="nm">records.par2</div><div class="sub"><span class="sz">5.2 MB</span><span class="dt">26-11-06 18:03</span></div></div><div class="cb"></div></div>
+   <div class="row"><div class="ic"><div class="doc" style="--c:#616161"></div></div><div class="meta"><div class="nm">notes.txt</div><div class="sub"><span class="sz">2 KB</span><span class="dt">26-11-01 09:15</span></div></div><div class="cb"></div></div>
+  </div>
+ </div>
+ <div class="divider"></div>
+ <div class="panel">
+  <div class="ppath">/storage/emulated/0/Android/data</div>
+  <div class="rows">
+   <div class="row"><div class="ic"><div class="fold" style="--c:#F9A825"></div><div class="fold2" style="--c:#FBC02D"></div></div><div class="meta"><div class="nm">com.pigpress.core</div><div class="sub"><span class="sz">—</span><span class="dt">26-11-14 21:48</span></div></div><div class="cb"></div></div>
+   <div class="row"><div class="ic"><div class="fold" style="--c:#F9A825"></div><div class="fold2" style="--c:#FBC02D"></div></div><div class="meta"><div class="nm">com.pigpress.core.dev</div><div class="sub"><span class="sz">—</span><span class="dt">26-11-14 21:48</span></div></div><div class="cb"></div></div>
+   <div class="row"><div class="ic"><div class="fold" style="--c:#F9A825"></div><div class="fold2" style="--c:#FBC02D"></div></div><div class="meta"><div class="nm">com.waterdaaan.cpufloat</div><div class="sub"><span class="sz">—</span><span class="dt">26-11-14 19:20</span></div></div><div class="cb"></div></div>
+   <div class="row"><div class="ic"><div class="fold" style="--c:#F9A825"></div><div class="fold2" style="--c:#FBC02D"></div></div><div class="meta"><div class="nm">com.tencent.mm</div><div class="sub"><span class="sz">—</span><span class="dt">26-11-14 08:01</span></div></div><div class="cb"></div></div>
+   <div class="row"><div class="ic"><div class="fold" style="--c:#F9A825"></div><div class="fold2" style="--c:#FBC02D"></div></div><div class="meta"><div class="nm">net.csdn.csdnsdk</div><div class="sub"><span class="sz">—</span><span class="dt">26-11-10 17:44</span></div></div><div class="cb"></div></div>
+  </div>
+ </div>
+</div>
+<div class="tools">
+ <div class="trow" style="margin-bottom:3px"><div class="tb tb5">📡 面对面传输</div></div>
+ <div class="trow"><div class="tb tb1">压缩</div><div class="tb tb2">解压到</div><div class="tb tb3">删除</div><div class="tb tb4">更多</div></div>
+</div>
+</body></html>

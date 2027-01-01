@@ -1,0 +1,23 @@
+*.apk
+*.idsig
+app/build/
+build/
+.gradle/
+local.properties
+*.log
+keystore.properties
+design/frida-server-*.xz
+keystore-backup/pigpress.jks
+
+# vendor 编译中间产物（2026-12-05 清仓: 可从源码重编, 不进仓库/备份）
+vendor/**/*.o
+vendor/**/*.a
+vendor/**/.deps/
+vendor/**/.libs/
+vendor/**/_o/
+vendor/**/CMakeFiles/
+vendor/**/build-static/
+vendor/**/build-arm64/
+
+# 7-Zip ZS 源码树（tar.gz 本体已入仓, 解压目录不进仓 — 12-06 踩自己立的规矩）
+vendor/7-Zip-zstd-26.05-v1.5.7-R1/

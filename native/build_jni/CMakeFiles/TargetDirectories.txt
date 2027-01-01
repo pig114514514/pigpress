@@ -1,0 +1,3 @@
+/home/z/my-project/pigpress/native/build_jni/CMakeFiles/pigpress_jni.dir
+/home/z/my-project/pigpress/native/build_jni/CMakeFiles/edit_cache.dir
+/home/z/my-project/pigpress/native/build_jni/CMakeFiles/rebuild_cache.dir

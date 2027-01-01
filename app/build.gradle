@@ -1,0 +1,128 @@
+plugins {
+    id 'com.android.application'
+}
+
+// v1.46.7 正式签名（密码走本地 keystore.properties，不入库）
+def ksProps = new Properties()
+def ksFile = rootProject.file("keystore.properties")
+if (ksFile.exists()) ksProps.load(new FileInputStream(ksFile))
+
+android {
+
+    namespace 'com.pigpress.core'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.pigpress.core"
+        // v1.47.26: 双轨改名——dev 桌面显示"PigPress 测试版"，与正式版肉眼可分
+        manifestPlaceholders = [appLabel: "PigPress"]
+        minSdk 24          // Android 7.0
+        targetSdk 34
+        versionCode 264
+        versionName "1.0"   // 正式版定稿（猪老板 11-22 钦定）
+
+        // 用户手机是 arm64-v8a，native 库只有这个架构
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile file(ksProps['storeFile'])
+                storePassword ksProps['storePassword']
+                keyAlias ksProps['keyAlias']
+                keyPassword ksProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true   // v1.47.4: R8 开闸（瘦身）——发布前必须全量回归
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (ksFile.exists()) signingConfig signingConfigs.release
+        }
+        debug {
+            // v1.0.0 版本双轨：内测包自动带 dev 后缀+构建时间，不消耗正式版本号
+            versionNameSuffix "-dev." + new Date().format('MMdd.HHmm')
+            // v1.47.5: 测试/正式共存（TA 钦定）——debug 包独立包名 .dev，与正式版互不顶替
+            applicationIdSuffix ".dev"
+            // v1.47.26: 桌面名区分
+            manifestPlaceholders = [appLabel: "PigPress 测试版"]
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        // dev247: pgjdbc 需要 java.time 等（minSdk 24 < 26）——开核心库脱糖
+        coreLibraryDesugaringEnabled true
+    }
+
+    packaging {
+        // 解决 native 库冲突
+        jniLibs {
+            // 必须 true：nativeLibraryDir 只在安装器解 lib/*.so 时创建。
+            // 模块化后我们自己的算法库解压到那里；zstd-jni AAR 的 .so 保证该目录存在
+            useLegacyPackaging = true
+        }
+    }
+
+    androidResources {
+        // xz blob 本身已是压缩流，禁止 AGP 再 deflate（无效且拖慢构建）
+        noCompress += ['xz']
+    }
+
+    buildFeatures {
+        buildConfig true   // BuildConfig.VERSION_NAME 供日志导出等使用
+    }
+}
+
+dependencies {
+    // dev256: 离线 OCR——Tesseract4Android 4.8.0（tesseract 4.1，支持 LSTM；tess-two 是 3.05 无 LSTM 弃用）
+    // 直接指标准版模块，绕过伞形 POM（伞 pom 会同时拉 openmp 变体 → 类冲突）
+    implementation 'com.github.adaptech-cz.Tesseract4Android:tesseract4android:4.8.0'
+    // dev247: 核心库脱糖（pgjdbc 依赖 java.time，minSdk 24 需要）
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+
+    // dev247: PostgreSQL JDBC 驱动（纯 Java，PG 客户端功能 B）
+    implementation('org.postgresql:postgresql:42.2.29') {
+        // Android 无 javax.naming / OSGi 残留——剔除无用传递依赖
+        exclude group: 'javax.annotation'
+    }
+
+    // AndroidX 基础
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // ===== 归档格式库 =====
+    // Apache Commons Compress — 7z 读写、TAR、BZIP2
+    implementation 'org.apache.commons:commons-compress:1.27.1'
+
+    // XZ / LZMA — 纯 Java
+    implementation 'org.tukaani:xz:1.10'
+
+    // ZSTD — 自带 arm64 .so
+    implementation 'com.github.luben:zstd-jni:1.5.6-2@aar'
+
+    // LZ4 — 自带 arm64 .so
+    implementation 'org.lz4:lz4-java:1.8.0'
+
+    // RAR 解压 — 纯 Java
+    implementation 'com.github.junrar:junrar:7.5.5'
+
+    // ZIP 增强（支持 AES 加密）
+    implementation 'net.lingala.zip4j:zip4j:2.11.5'
+
+    // ===== 媒体格式库 =====
+    // ffmpeg-kit 已下架，改用 Android 内置 MediaCodec
+    // Opus: Android 5.0+ 内置支持
+    // AV1: Android 12+ 内置解码，编码取决于设备
+    // AVIF: Android 14+ 内置支持
+}
