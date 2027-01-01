@@ -9,7 +9,7 @@
 - **镜像与容器**：WIM / ISO 容器浏览
 - **校验修复**：par2 校验与修复链路
 - **场景便利件**：DB 编辑器、HexLab 十六进制编辑、OCR、SILK 语音转换（触发隔离，不点对应文件永不出现）
-- **插件协议**：`.pigpack` 容器（规划中）
+- **插件协议**：`.pigpack` 容器（协议 v1 已冻结，见 [docs/PIGPACK_PROTOCOL_v1.md](docs/PIGPACK_PROTOCOL_v1.md)）
 
 ## 内核
 
